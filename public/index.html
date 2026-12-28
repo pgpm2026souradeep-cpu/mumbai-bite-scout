@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mumbai Bite Scout</title>
+    <meta
+      name="description"
+      content="Find student-friendly restaurant picks in Mumbai with a polished AI food guide."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="backdrop backdrop-one"></div>
+    <div class="backdrop backdrop-two"></div>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Mumbai food guide for students</p>
+          <h1>Find the right table without doom-scrolling delivery apps for an hour.</h1>
+          <p class="hero-text">
+            Mumbai Bite Scout turns your budget, cravings, neighborhood, and vibe into a thoughtful shortlist of places that actually fit the moment.
+          </p>
+
+          <div class="hero-metrics">
+            <article>
+              <span>Budget-first</span>
+              <strong>student-safe picks</strong>
+            </article>
+            <article>
+              <span>Neighborhood aware</span>
+              <strong>Bandra to Fort</strong>
+            </article>
+            <article>
+              <span>Decision support</span>
+              <strong>clear tradeoffs</strong>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="card-label">Tonight's moodboard</p>
+          <div class="preview-list">
+            <article class="preview-item">
+              <span class="preview-kicker">Under Rs. 600</span>
+              <h2>Street-smart dinner</h2>
+              <p>Fast, flavorful places around Churchgate and Marine Lines for a post-class catch-up.</p>
+            </article>
+            <article class="preview-item">
+              <span class="preview-kicker">Date-friendly</span>
+              <h2>Low-key pretty spots</h2>
+              <p>Warm lighting, easy conversation, and food that feels special without becoming reckless.</p>
+            </article>
+            <article class="preview-item">
+              <span class="preview-kicker">Group scenes</span>
+              <h2>Shareable menus</h2>
+              <p>Places where four friends can split plates and still leave happy with the bill.</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace">
+        <form id="app-form" class="panel control-panel">
+          <div class="panel-heading">
+            <p class="panel-tag">Plan your food run</p>
+            <h2>Tell the scout what kind of meal you need.</h2>
+          </div>
+
+          <div class="quick-prompts" aria-label="Quick prompt ideas">
+            <button type="button" class="prompt-chip" data-preset="budget-bites">Cheap late lunch near Churchgate</button>
+            <button type="button" class="prompt-chip" data-preset="group-dinner">Group dinner in Bandra</button>
+            <button type="button" class="prompt-chip" data-preset="study-cafe">Study-friendly cafe in Powai</button>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Budget per person
+              <select name="budget">
+                <option value="Under Rs. 400">Under Rs. 400</option>
+                <option value="Rs. 400 - 700" selected>Rs. 400 - 700</option>
+                <option value="Rs. 700 - 1200">Rs. 700 - 1200</option>
+                <option value="Rs. 1200+">Rs. 1200+</option>
+              </select>
+            </label>
+
+            <label>
+              Cuisine
+              <input name="cuisine" value="North Indian, cafe food, and comfort food">
+            </label>
+
+            <label>
+              Preferred area
+              <input name="area" value="Bandra West">
+            </label>
+
+            <label>
+              Minimum rating
+              <select name="minimumRating">
+                <option value="3.8+">3.8+</option>
+                <option value="4.0+" selected>4.0+</option>
+                <option value="4.2+">4.2+</option>
+                <option value="4.5+">4.5+</option>
+              </select>
+            </label>
+
+            <label>
+              Occasion or vibe
+              <input name="vibe" value="casual but pretty enough for a long catch-up">
+            </label>
+
+            <label>
+              Group size
+              <select name="partySize">
+                <option value="Solo">Solo</option>
+                <option value="2 people" selected>2 people</option>
+                <option value="3-4 people">3-4 people</option>
+                <option value="5+ people">5+ people</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="full-width">
+            Extra notes
+            <textarea
+              name="question"
+              rows="6"
+              placeholder="Add anything specific: no loud music, want outdoor seating, craving desserts, must be close to station..."
+            >I want a place for two with comforting food, easy conversation, and a bill that does not feel silly for students.</textarea>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" name="useKnowledgeBase" checked>
+            Use the local Mumbai dining cheat sheet
+          </label>
+
+          <div class="form-footer">
+            <p id="form-note">The assistant will give a shortlist and mention what should be verified live.</p>
+            <button type="submit">Build my shortlist</button>
+          </div>
+        </form>
+
+        <section class="panel output-panel">
+          <div class="output-top">
+            <div>
+              <p class="panel-tag">AI shortlist</p>
+              <h2>Recommendations with context, not random guesses.</h2>
+            </div>
+            <div class="status-stack">
+              <span id="api-status" class="status-pill muted">Checking setup</span>
+              <span id="status" class="status-pill">Ready</span>
+            </div>
+          </div>
+
+          <div class="output-copy">
+            <p>
+              Expect neighborhoods, price fit, who each spot suits best, and a quick note on anything you should double-check before heading out.
+            </p>
+          </div>
+
+          <pre id="answer">Choose a few preferences, then generate your Mumbai restaurant shortlist.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
